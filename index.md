@@ -26,6 +26,11 @@ Repositorio de prácticas, ejercicios y apuntes de Computación en la nube de JS
 - [PR0304](UT03/pr0304/pr0304.md) Despliegue de servicios en contenedores con Amazon ECS
 - [PR0305](UT03/pr0305/pr0305.md) Cómputo orientado a eventos con AWS Lambda y Amazon S3
 
+### ☁️​ UT04 - Redes y conectividad en la nube
+
+- [PR0401](UT04/pr0401/pr0401.md) Diseño y construcción de una VPC desde cero
+- [PR0402](UT04/pr0402/pr0402.md)
+
 ---
 
 [GUIA](guia-practicas-aws.md) Guía de prácticas AWS (1ª evaluación)
