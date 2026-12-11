@@ -29,7 +29,7 @@ Repositorio de prácticas, ejercicios y apuntes de Computación en la nube de JS
 ### ☁️​ UT04 - Redes y conectividad en la nube
 
 - [PR0401](UT04/pr0401/pr0401.md) Diseño y construcción de una VPC desde cero
-- [PR0402](UT04/pr0402/pr0402.md)
+- [PR0402](UT04/pr0402/pr0402.md) Conectividad saliente y administración segura en redes privadas: NAT Gateway y Bastion Host
 
 ---
 
