@@ -31,6 +31,11 @@ Repositorio de prácticas, ejercicios y apuntes de Computación en la nube de JS
 - [PR0401](UT04/pr0401/pr0401.md) Diseño y construcción de una VPC desde cero
 - [PR0402](UT04/pr0402/pr0402.md) Conectividad saliente y administración segura en redes privadas: NAT Gateway y Bastion Host
 
+### ☁️​ UT05 - Automatización y orquestación en la nube
+
+- [PR0501](UT05/pr0501/pr0501.md) Fundamentos de Terraform y despliegue en Docker
+- [PR0502](UT05/pr0502/pr0502.md) Primer despliegue con Terraform y cloud-init
+  
 ---
 
 [GUIA](guia-practicas-aws.md) Guía de prácticas AWS (1ª evaluación)

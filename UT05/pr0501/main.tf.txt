@@ -1,0 +1,60 @@
+terraform {
+  required_version = ">= 1.5.0"
+
+  required_providers {
+    docker = {
+      source  = "kreuzwerker/docker"
+      version = "~> 4.0"
+    }
+  }
+}
+
+provider "docker" {
+  host = "npipe:////./pipe/dockerDesktopLinuxEngine"
+}
+
+resource "docker_image" "nginx" {
+  name         = "nginx:alpine"
+  keep_locally = true
+}
+
+resource "docker_network" "lab_net" {
+  name = "asir-pr0501-red"
+}
+
+resource "docker_container" "web" {
+  count = 3
+
+  name  = "asir-web-${count.index + 1}"
+  image = docker_image.nginx.image_id
+
+  networks_advanced {
+    name = docker_network.lab_net.name
+  }
+
+  ports {
+    internal = 80
+    external = 8081 + count.index
+  }
+
+  upload {
+    file    = "/usr/share/nginx/html/index.html"
+    content = <<-HTML
+      <!doctype html>
+      <html lang="es">
+        <head><meta charset="utf-8"><title>Nodo ${count.index + 1}</title></head>
+        <body>
+          <h1>ASIR PR0501 - Contenedor ${count.index + 1}</h1>
+          <p>Puerto externo: ${8081 + count.index}</p>
+        </body>
+      </html>
+    HTML
+  }
+}
+
+output "urls_contenedores" {
+  description = "URLs locales de los contenedores desplegados"
+  value = [
+    for c in docker_container.web : "http://localhost:${c.ports[0].external}"
+  ]
+}
